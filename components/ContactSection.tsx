@@ -28,7 +28,8 @@ export function ContactSection() {
       <div className="relative">
 
         <p className="max-w-[34rem] text-lg text-ink-muted">
-          Open to new-grad roles and research opportunities, please feel free to reach out!
+          I&apos;m in Raleigh, NC and graduate in May 2027. I&apos;m open to new grad roles and
+          research opportunities, so feel free to reach out.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

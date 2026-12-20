@@ -32,14 +32,13 @@ export function Hero() {
             </h1>
 
             <p className="mt-6 max-w-[38rem] text-lg text-ink-muted">
-              I&apos;m a Master&apos;s student in Computer Science at NC State and a Research Associate
-              at the iEXCEL Lab, working where machine learning research turns into software people
-              can actually use.
+              I&apos;m a Master&apos;s student in Computer Science at NC State, graduating in May
+              2027, and a Research Associate at the iEXCEL Lab. I work where machine learning
+              research turns into software people can actually use.
             </p>
             <p className="mt-3 max-w-[38rem] text-lg text-ink-muted">
-              I train graph neural networks to vet crowdsourced scientific data, benchmark embedding
-              models across thousands of publications, and build LLM tools and full-stack apps
-              from the database to the interface.
+              That covers the research and the software around it, from LLM and agentic tools and
+              computer vision to performance engineering and full stack apps.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

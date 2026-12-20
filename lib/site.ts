@@ -10,7 +10,7 @@ export const site = {
   role: "MS Computer Science, NC State University",
   tagline: "AI/ML research and full-stack engineering",
   description:
-    "Ansh Pethani is a Master of Computer Science student at NC State University working on graph neural networks, computer vision, and production ML pipelines, with prior full-stack engineering experience.",
+    "Ansh Pethani is a Master of Computer Science student at NC State University and a Research Associate at the iEXCEL Lab. He works on machine learning research and the software around it, from LLM and agentic tools and computer vision to performance engineering and full stack apps.",
   url: SITE_URL,
 } as const;
 
