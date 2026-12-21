@@ -28,14 +28,14 @@ export function ContactSection() {
       <div className="relative">
 
         <p className="max-w-[34rem] text-lg text-ink-muted">
-          I&apos;m in Raleigh, NC and graduate in May 2027. I&apos;m open to new grad roles and
-          research opportunities, so feel free to reach out.
+          I&apos;m in Raleigh, NC and graduate in May 2027. If you&apos;re hiring for full time
+          roles in AI, ML, software, or data, I&apos;d like to hear from you.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Button href={emailComposeUrl}>
             <Mail aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-            Email Me
+            Email me
           </Button>
 
           <ul className="flex items-center gap-5">
@@ -52,7 +52,7 @@ export function ContactSection() {
           <button
             type="button"
             onClick={copyEmail}
-            className="font-mono text-sm tracking-label text-ink-muted transition-colors hover:text-ink"
+            className="font-mono text-sm text-ink-muted transition-colors hover:text-ink"
           >
             {social.email}
           </button>
@@ -64,7 +64,7 @@ export function ContactSection() {
               copied ? "opacity-100" : "opacity-0",
             )}
           >
-            Email Copied!
+            Copied
           </span>
         </div>
       </div>

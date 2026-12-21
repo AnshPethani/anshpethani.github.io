@@ -6,14 +6,13 @@ import { publications } from "@/lib/data";
 export function PublicationsSection() {
   return (
     <Section id="publications" heading="Publications" width="prose">
-      {/* Citation list rather than cards — the academic convention reads better here. */}
-      <ol className="divide-y divide-line border-y border-line">
+            <ol className="space-y-4">
         {publications.map((publication) => (
-          <li key={publication.url} className="py-7">
-            <p className="font-mono text-sm uppercase tracking-label text-ink-muted">
+          <li key={publication.url} className="rounded-card border border-line bg-surface p-6 shadow-soft sm:p-7">
+            <p className="label">
               {publication.year}
             </p>
-            <h3 className="mt-3 text-lg font-semibold leading-snug">
+            <h3 className="mt-2 text-lg leading-snug">
               <a
                 href={publication.url}
                 target="_blank"

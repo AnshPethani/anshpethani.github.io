@@ -16,9 +16,9 @@ export const site = {
 
 export const navItems: { label: string; href: string }[] = [
   { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
   { label: "Publications", href: "#publications" },
   { label: "Contact", href: "#contact" },
 ];

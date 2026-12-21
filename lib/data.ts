@@ -77,10 +77,11 @@ export const roles: Role[] = [
     bullets: [
       "Sharing the lead on a project with another Master's student. I make database and API design decisions, build test suites, manage CI/CD, and work with the university library on data and deployment. We delivered the first milestone.",
       "Built a modular BERTopic pipeline that benchmarks 5 embedding models on more than 66,000 publications, scored on coherence, diversity, and an LLM evaluation. The results guide model selection for a 20 year collaboration study and are deployed as interactive tools. A general purpose model scored better than the one built for scientific text.",
+      "Building a tool that helps administrators visualize interdisciplinary performance for every member of an institute across five years.",
       "Mentoring six undergraduates as they build skills, make decisions, and meet deadlines.",
       "Integrating pretrained computer vision pipelines for multiple species into existing backend and frontend architectures.",
     ],
-    tech: ["BERTopic", "Embeddings", "Computer Vision", "Backend", "CI/CD", "GenAI", "Python", "Git"],
+    tech: ["BERTopic", "Embeddings", "Computer Vision", "Backend", "API", "ETL", "CI/CD", "GenAI", "Python", "Git"],
   },
   {
     company: "IEC Lab, CS Department, NC State University",
@@ -156,11 +157,14 @@ export const education: Education[] = [
     period: "Aug 2025 to May 2027",
     coursework: [
       "Design and Analysis of Algorithms",
-      "Neural Networks and Deep Learning",
+      "Neural Networks",
+      "Deep Learning",
       "Automated Learning and Data Analysis",
+      "Data Analysis",
       "Software Engineering",
       "Parallel Systems",
       "Computer and Network Security",
+      "Computer Networks",
       "Advanced Robotics",
     ],
   },
@@ -199,7 +203,7 @@ export const skillGroups: SkillGroup[] = [
       "NumPy",
       "Pandas",
       "OpenCV",
-      "Ultralytics YOLO",
+      "YOLO",
     ],
   },
   {
@@ -371,6 +375,15 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "ROS 2 Turtlesim and TurtleBot3 Simulation",
+    year: "2026",
+    tier: "featured",
+    summary: [
+      "A ROS 2 Python package that draws the NCSU \"N\" in turtlesim with closed loop proportional control, in 40.05 seconds against a 120 second limit. I also set up TurtleBot3 mapping and Nav2 navigation in Gazebo and RViz.",
+    ],
+    tech: ["ROS 2", "Python", "Gazebo", "Nav2", "RViz"],
+  },
+  {
     name: "Hungry Wolf: Gamified Food Delivery Platform",
     year: "2025",
     tier: "featured",
@@ -382,15 +395,6 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", url: "https://github.com/yashvinshah/SE_2025_projects/tree/main/proj2" }],
   },
   {
-    name: "Intrusion Detection for the Internet of Vehicles CAN Bus",
-    year: "2024",
-    tier: "featured",
-    summary: [
-      "An attack detection study on CAN bus traffic from connected vehicles. I benchmarked and tuned 12 machine learning and deep learning models on a dataset of 1.4 million instances, using SMOTE to handle the class imbalance.",
-    ],
-    tech: ["Python", "TensorFlow", "Scikit-learn", "imbalanced-learn (SMOTE)", "Pandas", "NumPy"],
-  },
-  {
     name: "Network and Application Security Analysis",
     year: "2026",
     tier: "featured",
@@ -399,15 +403,6 @@ export const projects: Project[] = [
       "I audited NC State's public network footprint from existing Censys data, with no active scanning, and found 87 hosts exposing PostgreSQL to the internet. In a lab VM I showed X11 keylogging and a home directory sandbox escape against Flatpak apps. I also ran Amandroid taint analysis on 10 Android apps, and for two of them I checked its results against emulator runs and decompiled code.",
     ],
     tech: ["Python", "TCP sockets", "PyCryptodome (AES-GCM, PBKDF2)", "Diffie-Hellman", "Censys", "Flatpak", "Flatseal", "Amandroid", "jadx", "Bash", "LaTeX"],
-  },
-  {
-    name: "ROS 2 Turtlesim and TurtleBot3 Simulation",
-    year: "2026",
-    tier: "other",
-    summary: [
-      "A ROS 2 Python package that draws the NCSU \"N\" in turtlesim with closed loop proportional control, in 40.05 seconds against a 120 second limit. I also set up TurtleBot3 mapping and Nav2 navigation in Gazebo and RViz.",
-    ],
-    tech: ["ROS 2", "Python", "Gazebo", "Nav2", "RViz"],
   },
   {
     name: "NBA/ABA Statistics and Future Predictions",
@@ -489,11 +484,12 @@ export const emailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${
 export const resumeUrl = withBasePath("/resume.pdf");
 
 /**
- * Half-body crop from assets/portrait-original.jpeg, exported at 720×960 (3:4)
+ * Half-body crop from assets/portrait-campus-original.jpg (source box
+ * 451,615 to 1021,1375), exported at 720×960 (3:4)
  * so it matches the hero frame. `images.unoptimized` means Next ships this
- * file untouched — replace public/portrait.png to change the photo.
+ * file untouched — replace public/portrait.jpg to change the photo.
  *
  * Prefixed by hand: with `images.unoptimized` (required by GitHub Pages),
  * next/image passes the src straight through without applying basePath.
  */
-export const portraitUrl = withBasePath("/portrait.png");
+export const portraitUrl = withBasePath("/portrait.jpg");

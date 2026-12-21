@@ -1,16 +1,16 @@
-import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 
 /**
  * All three faces are fetched at build time and served from our own origin by
  * next/font — no runtime requests to Google.
  */
 
-export const display = Fraunces({
+export const display = Space_Grotesk({
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-display",
-  fallback: ["Georgia", "Times New Roman", "serif"],
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
 export const body = Inter({

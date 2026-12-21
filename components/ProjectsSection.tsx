@@ -1,31 +1,46 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useId, useState } from "react";
 
-import Card from "@/components/ui/Card";
 import OverlayDialog from "@/components/ui/OverlayDialog";
 import Section from "@/components/ui/Section";
-import { TagList } from "@/components/ui/Tag";
+import { Tag, TagList } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { featuredProjects, otherProjects, projects, type Project } from "@/lib/data";
-import { useCloseOnDesktop } from "@/lib/useCloseOnDesktop";
+
+/** How many tech tags a card shows before collapsing the rest into "+N". */
+const CARD_TAG_LIMIT = 4;
+
+/** Card tags drop parenthetical detail; the dialog shows the full tag. */
+function shortTag(tag: string) {
+  return tag.replace(/\s*\(.*\)$/, "");
+}
+
+/** "GitHub" and/or "Demo", so cards with several demo videos stay on one line. */
+function linkKinds(project: Project) {
+  const kinds = new Set<string>();
+  for (const link of project.links ?? []) {
+    kinds.add(/github/i.test(link.label) ? "GitHub" : "Demo");
+  }
+  return Array.from(kinds);
+}
 
 function ProjectLinks({ project }: { project: Project }) {
   if (!project.links || project.links.length === 0) return null;
 
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2">
+    <ul className="flex flex-wrap gap-2">
       {project.links.map((link) => (
         <li key={link.url}>
           <a
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 rounded-sm font-mono text-sm uppercase tracking-label text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm font-medium text-ink shadow-soft transition-colors hover:border-accent/50 hover:text-accent"
           >
             {link.label}
-            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
           </a>
         </li>
       ))}
@@ -33,99 +48,134 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-function Results({ results, compact }: { results: string[]; compact?: boolean }) {
-  return (
-    <div>
-      <p className="font-mono text-sm uppercase tracking-label text-ink-muted">Results</p>
-      <ul className={cn("mt-3 space-y-2.5", compact ? "text-sm" : "text-base")}>
-        {results.map((result) => (
-          <li key={result} className="flex gap-3 text-ink-muted">
-            <span
-              aria-hidden="true"
-              className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-accent/60"
-            />
-            <span>{result}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ProjectDetail({
-  project,
-  headingId,
-  headingLevel = "h3",
-}: {
-  project: Project;
-  headingId?: string;
-  headingLevel?: "h3" | "h4";
-}) {
-  const compact = project.tier === "other";
-  const Heading = headingLevel;
-
+function ProjectDetail({ project, headingId }: { project: Project; headingId: string }) {
   return (
     <>
-      <p className="font-mono text-sm uppercase tracking-label text-ink-muted">{project.year}</p>
-      <Heading id={headingId} className={cn("mt-3", compact ? "text-lg font-semibold" : "text-xl")}>
+      <p className="label">{project.year}</p>
+      <h3 id={headingId} className="mt-2 text-xl sm:text-2xl">
         {project.name}
-      </Heading>
+      </h3>
 
       {project.links && project.links.length > 0 ? (
-        <div className="mt-3">
+        <div className="mt-5">
           <ProjectLinks project={project} />
         </div>
       ) : null}
 
-      <div className={cn("mt-4 space-y-3 text-ink-muted", compact ? "text-sm" : "text-base")}>
+      <div className="mt-6 space-y-3 text-base text-ink-muted">
         {project.summary.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
 
       {project.results && project.results.length > 0 ? (
-        <div className="mt-6">
-          <Results results={project.results} compact={compact} />
+        <div className="mt-7 rounded-card bg-bg p-5">
+          <p className="label">Results</p>
+          <ul className="mt-3 space-y-2.5 text-base text-ink-muted">
+            {project.results.map((result) => (
+              <li key={result} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                />
+                <span>{result}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       ) : null}
 
-      <TagList items={project.tech} className="mt-6" />
+      <TagList items={project.tech} className="mt-7" />
     </>
   );
 }
 
-function MobileProjectList({
+function ProjectCard({
+  project,
+  expanded,
+  onOpen,
+}: {
+  project: Project;
+  expanded: boolean;
+  onOpen: () => void;
+}) {
+  const shown = project.tech.slice(0, CARD_TAG_LIMIT).map(shortTag);
+  const kinds = linkKinds(project);
+  const hidden = project.tech.length - shown.length;
+  const compact = project.tier === "other";
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-expanded={expanded}
+      aria-haspopup="dialog"
+      className={cn(
+        "card-lift group flex h-full w-full flex-col rounded-card border border-line bg-surface text-left shadow-soft",
+        "transition-[transform,border-color,box-shadow] hover:border-accent/40 hover:shadow-lift motion-safe:hover:-translate-y-[2px]",
+        "p-5",
+      )}
+    >
+      <span className="flex items-center justify-between gap-3">
+        <span className="label">{project.year}</span>
+        {kinds.length > 0 ? (
+          <span className="whitespace-nowrap text-xs font-medium text-ink-subtle">
+            {kinds.join(" · ")}
+          </span>
+        ) : null}
+      </span>
+
+      <span
+        className={cn(
+          "mt-3 block font-display font-semibold text-ink",
+          compact ? "text-base leading-snug" : "text-lg leading-snug",
+        )}
+      >
+        {project.name}
+      </span>
+
+      <span className="mt-auto block pt-5">
+        <span className="flex flex-wrap gap-1">
+          {shown.map((item) => (
+            <Tag key={item} size="xs">
+              {item}
+            </Tag>
+          ))}
+          {hidden > 0 ? <Tag size="xs">+{hidden}</Tag> : null}
+        </span>
+        <span className="mt-5 flex items-center gap-1.5 text-sm font-medium text-accent">
+          View details
+          <ArrowRight
+            aria-hidden="true"
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            strokeWidth={1.75}
+          />
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function ProjectGrid({
   items,
   openName,
   onOpen,
+  className,
 }: {
   items: Project[];
   openName: string | null;
   onOpen: (name: string) => void;
+  className?: string;
 }) {
   return (
-    <ul className="space-y-3">
+    <ul className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-4", className)}>
       {items.map((project) => (
         <li key={project.name}>
-          <button
-            type="button"
-            onClick={() => onOpen(project.name)}
-            aria-expanded={openName === project.name}
-            aria-haspopup="dialog"
-            className="flex w-full items-start justify-between gap-4 rounded-card border border-line bg-surface px-5 py-4 text-left transition-colors hover:border-accent"
-          >
-            <span className="min-w-0">
-              <span className="block font-display text-lg font-medium text-ink">
-                {project.name}
-              </span>
-              <span className="mt-2 block font-mono text-sm uppercase tracking-label text-ink-muted">
-                {project.year}
-              </span>
-            </span>
-            <span aria-hidden="true" className="mt-1 shrink-0 font-mono text-sm text-accent">
-              View
-            </span>
-          </button>
+          <ProjectCard
+            project={project}
+            expanded={openName === project.name}
+            onOpen={() => onOpen(project.name)}
+          />
         </li>
       ))}
     </ul>
@@ -135,42 +185,44 @@ function MobileProjectList({
 export function ProjectsSection() {
   const [openName, setOpenName] = useState<string | null>(null);
   const close = useCallback(() => setOpenName(null), []);
-  useCloseOnDesktop(close);
   const headingId = useId();
   const openProject = projects.find((project) => project.name === openName) ?? null;
 
+  // Arrows only move within the group the card came from, in grid order
+  // (top left first, bottom right last).
+  const group = openProject?.tier === "other" ? otherProjects : featuredProjects;
+  const index = openProject ? group.indexOf(openProject) : -1;
+  const prev = index > 0 ? group[index - 1] : undefined;
+  const next = index >= 0 && index < group.length - 1 ? group[index + 1] : undefined;
+
   return (
     <Section id="projects" heading="Projects">
-      {/* Desktop: full cards. Below lg: name and year only, details in a dialog. */}
-      <div className="hidden space-y-5 lg:block">
-        {featuredProjects.map((project) => (
-          <Card as="article" key={project.name} className="p-6 sm:p-8">
-            <div className="max-w-prose">
-              <ProjectDetail project={project} />
-            </div>
-          </Card>
-        ))}
-      </div>
-      <div className="lg:hidden">
-        <MobileProjectList items={featuredProjects} openName={openName} onOpen={setOpenName} />
-      </div>
+      <ProjectGrid items={featuredProjects} openName={openName} onOpen={setOpenName} />
 
-      <h3 className="mt-14 font-mono text-sm font-normal uppercase tracking-label-wide text-ink-muted">
-        Other Projects
-      </h3>
-      <div className="mt-5 hidden gap-5 lg:grid lg:grid-cols-2">
-        {otherProjects.map((project) => (
-          <Card as="article" key={project.name} className="flex flex-col p-5">
-            <ProjectDetail project={project} headingLevel="h4" />
-          </Card>
-        ))}
-      </div>
-      <div className="mt-5 lg:hidden">
-        <MobileProjectList items={otherProjects} openName={openName} onOpen={setOpenName} />
-      </div>
+      <h3 className="mt-16 text-lg">Other projects</h3>
+      <ProjectGrid
+        items={otherProjects}
+        openName={openName}
+        onOpen={setOpenName}
+        className="mt-5"
+      />
 
       {openProject ? (
-        <OverlayDialog titleId={headingId} closeLabel="Close project details" onClose={close}>
+        <OverlayDialog
+          titleId={headingId}
+          closeLabel="Close project details"
+          onClose={close}
+          breakpoint="all"
+          size="lg"
+          nav={{
+            itemKey: openProject.name,
+            position: `${index + 1} of ${group.length}`,
+            onPrev: prev ? () => setOpenName(prev.name) : undefined,
+            onNext: next ? () => setOpenName(next.name) : undefined,
+            prevLabel: prev ? `Previous project: ${prev.name}` : undefined,
+            nextLabel: next ? `Next project: ${next.name}` : undefined,
+          }}
+        >
           <ProjectDetail project={openProject} headingId={headingId} />
         </OverlayDialog>
       ) : null}

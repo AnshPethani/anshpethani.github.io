@@ -11,9 +11,9 @@ export default function HomePage() {
     <>
       <Hero />
       <ExperienceSection />
-      <EducationSection />
-      <SkillsSection />
       <ProjectsSection />
+      <SkillsSection />
+      <EducationSection />
       <PublicationsSection />
       <ContactSection />
     </>

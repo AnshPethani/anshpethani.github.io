@@ -17,7 +17,7 @@ function roleKey(role: Role) {
 
 function BulletList({ bullets, compact }: { bullets: string[]; compact?: boolean }) {
   return (
-    <ul className={cn("space-y-2.5", compact ? "text-sm" : "text-base")}>
+    <ul className={cn("space-y-1.5", compact ? "text-sm" : "text-base")}>
       {bullets.map((bullet) => (
         <li key={bullet} className="flex gap-3 text-ink-muted">
           <span
@@ -44,37 +44,35 @@ function RoleDetail({
   const Heading = headingLevel;
 
   return (
-    <div
-      className={cn(
-        "grid gap-x-8 gap-y-4",
-        !compact && "lg:grid-cols-[11rem_1fr]",
-      )}
-    >
-      <div className={compact ? "" : "lg:pt-1"}>
-        <p className="font-mono text-sm uppercase tracking-label text-ink-muted">{role.period}</p>
-        {role.location ? (
-          <p className="mt-1 font-mono text-sm text-ink-muted/80">{role.location}</p>
-        ) : null}
-      </div>
-
-      <div>
-        <Heading id={headingId} className={compact ? "text-lg font-semibold" : "text-xl"}>
-          {role.title}
-        </Heading>
-        <p className="mt-1 text-base">
-          {role.url ? (
-            <ExternalLink href={role.url}>{role.company}</ExternalLink>
-          ) : (
-            <span className="text-ink-muted">{role.company}</span>
-          )}
-        </p>
-
-        <div className="mt-4">
-          <BulletList bullets={role.bullets} compact={compact} />
+    <div>
+      <div className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <Heading id={headingId} className={compact ? "text-lg" : "text-xl"}>
+            {role.title}
+          </Heading>
+          <p className="mt-0.5 text-base font-medium">
+            {role.url ? (
+              <ExternalLink href={role.url} className="no-underline hover:underline">
+                {role.company}
+              </ExternalLink>
+            ) : (
+              <span className="text-ink-muted">{role.company}</span>
+            )}
+          </p>
         </div>
-
-        {role.tech && role.tech.length > 0 ? <TagList items={role.tech} className="mt-5" /> : null}
+        <div className="shrink-0 sm:pt-1 sm:text-right">
+          <p className="label whitespace-nowrap">{role.period}</p>
+          {role.location ? <p className="text-sm text-ink-subtle">{role.location}</p> : null}
+        </div>
       </div>
+
+      <div className="mt-3">
+        <BulletList bullets={role.bullets} compact={compact} />
+      </div>
+
+      {role.tech && role.tech.length > 0 ? (
+        <TagList items={role.tech} size="xs" className="mt-4 gap-1" />
+      ) : null}
     </div>
   );
 }
@@ -83,7 +81,7 @@ function RoleCard({ role, headingLevel = "h3" }: { role: Role; headingLevel?: "h
   const compact = role.tier === "earlier";
 
   return (
-    <Card as="article" className={compact ? "p-5" : "p-6 sm:p-8"}>
+    <Card as="article" className={compact ? "p-5" : "p-5 sm:p-6"}>
       <RoleDetail role={role} headingLevel={headingLevel} />
     </Card>
   );
@@ -109,11 +107,11 @@ function RoleSummaryButton({
       <span className="min-w-0">
         <span className="block font-display text-lg font-medium text-ink">{role.title}</span>
         <span className="mt-1 block text-base text-ink-muted">{role.company}</span>
-        <span className="mt-2 block font-mono text-sm uppercase tracking-label text-ink-muted">
+        <span className="mt-2 block label">
           {role.period}
         </span>
       </span>
-      <span aria-hidden="true" className="mt-1 shrink-0 font-mono text-sm text-accent">
+      <span aria-hidden="true" className="mt-1 shrink-0 text-sm font-medium text-accent">
         View
       </span>
     </button>
@@ -167,7 +165,7 @@ export function ExperienceSection() {
   return (
     <Section id="experience" heading="Experience">
       {/* Desktop: full cards. Below lg: title/company/date only, details in a dialog. */}
-      <div className="hidden space-y-5 lg:block">
+      <div className="hidden space-y-4 lg:block">
         {mainRoles.map((role) => (
           <RoleCard key={roleKey(role)} role={role} />
         ))}
@@ -176,10 +174,10 @@ export function ExperienceSection() {
         <MobileRoleList roles={mainRoles} openKey={openKey} onOpen={setOpenKey} />
       </div>
 
-      <h3 className="mt-14 font-mono text-sm font-normal uppercase tracking-label-wide text-ink-muted">
-        Earlier Experience
+      <h3 className="mt-10 text-lg text-ink">
+        Earlier experience
       </h3>
-      <div className="mt-5 hidden gap-5 lg:grid lg:grid-cols-2">
+      <div className="mt-4 hidden gap-4 lg:grid lg:grid-cols-2">
         {earlierRoles.map((role) => (
           <RoleCard key={roleKey(role)} role={role} headingLevel="h4" />
         ))}

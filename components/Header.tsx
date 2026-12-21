@@ -130,13 +130,13 @@ export function Header() {
             href="/"
             onClick={scrollToTop}
             aria-label={`${site.name} — back to top`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-sm font-medium uppercase tracking-label text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm font-semibold text-surface transition-colors hover:bg-accent"
           >
-            <span className="-mr-[0.12em]">{site.monogram}</span>
+            <span>{site.monogram}</span>
           </Link>
 
           <nav aria-label="Primary" className="ml-auto hidden lg:block">
-            <ul className="flex items-center gap-5 xl:gap-6">
+            <ul className="flex items-center gap-6 xl:gap-7">
               {navItems.map((item) => {
                 const active = activeId === item.href.replace("#", "");
                 return (
@@ -145,7 +145,7 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "true" : undefined}
                       className={cn(
-                        "rounded-sm font-mono text-sm uppercase tracking-label transition-colors",
+                        "rounded-sm text-sm font-medium transition-colors",
                         active ? "text-accent" : "text-ink-muted hover:text-ink",
                       )}
                     >
@@ -201,7 +201,7 @@ export function Header() {
                     aria-current={active ? "true" : undefined}
                     tabIndex={menuOpen ? undefined : -1}
                     className={cn(
-                      "block rounded-sm py-2.5 font-mono text-sm uppercase tracking-label transition-colors",
+                      "block rounded-sm py-2.5 text-base font-medium transition-colors",
                       active ? "text-accent" : "text-ink-muted hover:text-ink",
                     )}
                   >

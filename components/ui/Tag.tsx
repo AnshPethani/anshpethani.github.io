@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type TagTone = "meta" | "plain";
-export type TagSize = "md" | "sm";
+export type TagSize = "md" | "sm" | "xs";
 
 export type TagProps = {
   children: ReactNode;
@@ -18,20 +18,21 @@ export type TagProps = {
 };
 
 const tones: Record<TagTone, string> = {
-  meta: "font-mono uppercase leading-none tracking-label",
-  plain: "font-sans font-medium leading-snug",
+  meta: "whitespace-nowrap border border-line bg-bg font-mono leading-none text-ink-muted",
+  plain: "bg-accent-soft font-sans font-medium leading-snug text-ink",
 };
 
 const sizes: Record<TagSize, string> = {
-  md: "px-2.5 py-1 text-sm",
-  sm: "px-2 py-0.5 text-sm",
+  md: "px-2.5 py-1.5 text-xs",
+  sm: "px-2.5 py-1 text-sm",
+  xs: "px-2 py-1 text-2xs",
 };
 
 export function Tag({ children, tone = "meta", size = "md", className }: TagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full bg-accent-soft text-ink",
+        "inline-flex items-center rounded-full",
         tones[tone],
         sizes[size],
         className,

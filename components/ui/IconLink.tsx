@@ -26,7 +26,7 @@ export function IconLink({ href, label, icon: Icon, showLabel = false, className
       aria-label={showLabel ? undefined : label}
       className={cn(
         "inline-flex items-center gap-2 rounded-sm text-ink-muted transition-colors hover:text-accent",
-        showLabel && "font-mono text-sm uppercase tracking-label",
+        showLabel && "text-sm font-medium",
         className,
       )}
     >

@@ -14,8 +14,8 @@ const base =
 const variants: Record<Variant, string> = {
   // Primary stays accent-filled on hover and only deepens, rather than
   // switching hue; secondary fills its outline in with the accent.
-  primary: "bg-accent text-surface hover:brightness-90",
-  secondary: "border border-accent bg-transparent text-accent hover:bg-accent hover:text-surface",
+  primary: "bg-ink text-surface shadow-soft hover:bg-accent",
+  secondary: "border border-line bg-surface text-ink shadow-soft hover:border-accent/50 hover:text-accent",
 };
 
 const sizes: Record<Size, string> = {
